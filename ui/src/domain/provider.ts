@@ -27,6 +27,7 @@ export const ACCESS_PROVIDERS = Object.freeze(
     ACTALISSSL: "actalisssl",
     AKAMAI: "akamai",
     ALIYUN: "aliyun",
+    ANYNS: "anyns",
     APISIX: "apisix",
     ARVANCLOUD: "arvancloud",
     ASIAISPCDN: "asiaispcdn",
@@ -39,6 +40,7 @@ export const ACCESS_PROVIDERS = Object.freeze(
     BAOTAPANELGO: "baotapanelgo",
     BAOTAWAF: "baotawaf",
     BEGET: "beget",
+    BITIFUL: "bitiful",
     BOOKMYNAME: "bookmyname",
     BUNNY: "bunny",
     BYTEPLUS: "byteplus",
@@ -206,6 +208,7 @@ export const accessProvidersMap: Map<AccessProvider["type"] | string, AccessProv
       [ACCESS_PROVIDERS.CPANEL, "provider.cpanel", "/imgs/providers/cpanel.svg", [ACCESS_USAGES.DNS, ACCESS_USAGES.HOSTING]],
 
       [ACCESS_PROVIDERS.BAISHAN, "provider.baishan", "/imgs/providers/baishan.png", [ACCESS_USAGES.HOSTING]],
+      [ACCESS_PROVIDERS.BITIFUL, "provider.bitiful", "/imgs/providers/bitiful.svg", [ACCESS_USAGES.HOSTING]],
       [ACCESS_PROVIDERS.DOGECLOUD, "provider.dogecloud", "/imgs/providers/dogecloud.png", [ACCESS_USAGES.HOSTING]],
       [ACCESS_PROVIDERS.KSYUN, "provider.ksyun", "/imgs/providers/ksyun.svg", [ACCESS_USAGES.HOSTING]],
       [ACCESS_PROVIDERS.QINIU, "provider.qiniu", "/imgs/providers/qiniu.svg", [ACCESS_USAGES.HOSTING]],
@@ -239,6 +242,7 @@ export const accessProvidersMap: Map<AccessProvider["type"] | string, AccessProv
       [ACCESS_PROVIDERS.HUAWEIIBMC, "provider.huaweiibmc", "/imgs/providers/huawei.svg", [ACCESS_USAGES.HOSTING]],
 
       [ACCESS_PROVIDERS.AKAMAI, "provider.akamai", "/imgs/providers/akamai.svg", [ACCESS_USAGES.DNS]],
+      [ACCESS_PROVIDERS.ANYNS, "provider.anyns", "/imgs/providers/anyns.svg", [ACCESS_USAGES.DNS]],
       [ACCESS_PROVIDERS.ARVANCLOUD, "provider.arvancloud", "/imgs/providers/arvancloud.svg", [ACCESS_USAGES.DNS]],
       [ACCESS_PROVIDERS.BEGET, "provider.beget", "/imgs/providers/beget.svg", [ACCESS_USAGES.DNS]],
       [ACCESS_PROVIDERS.BOOKMYNAME, "provider.bookmyname", "/imgs/providers/bookmyname.png", [ACCESS_USAGES.DNS]],
@@ -364,7 +368,7 @@ export const caProvidersMap: Map<CAProvider["type"] | string, CAProvider> = new 
       [CA_PROVIDERS.SECTIGO, "sectigo.com"],
       [CA_PROVIDERS.SSLCOM, "ssl.com"],
       [CA_PROVIDERS.ZEROSSL, "zerossl.com", undefined, "accessOptional"],
-      [CA_PROVIDERS.LITESSL, "litessl.cn (freessl.cn)"],
+      [CA_PROVIDERS.LITESSL, "litessl.com"],
       [CA_PROVIDERS.ACMECA, "ACME v2 (RFC 8555)"],
     ] satisfies Array<[CAProviderType, string, ("builtin" | undefined)?, ("accessOptional" | undefined)?]>
   ).map(([type, description, builtin, accessOptional]) => [
@@ -398,6 +402,7 @@ export const ACME_DNS01_PROVIDERS = Object.freeze(
     ALIYUN: `${ACCESS_PROVIDERS.ALIYUN}`, // 兼容旧值，等同于 `ALIYUN_DNS`
     ALIYUN_DNS: `${ACCESS_PROVIDERS.ALIYUN}-dns`,
     ALIYUN_ESA: `${ACCESS_PROVIDERS.ALIYUN}-esa`,
+    ANYNS: `${ACCESS_PROVIDERS.ANYNS}`,
     ARVANCLOUD: `${ACCESS_PROVIDERS.ARVANCLOUD}`,
     AWS: `${ACCESS_PROVIDERS.AWS}`, // 兼容旧值，等同于 `AWS_ROUTE53`
     AWS_LIGHTSAIL: `${ACCESS_PROVIDERS.AWS}-lightsail`,
@@ -506,6 +511,7 @@ export const acmeDns01ProvidersMap: Map<ACMEDns01Provider["type"] | string, ACME
       [ACME_DNS01_PROVIDERS.GOOGLECLOUD_DNS, "provider.googlecloud_dns"],
       [ACME_DNS01_PROVIDERS.ORACLECLOUD_DNS, "provider.oraclecloud_dns"],
       [ACME_DNS01_PROVIDERS.AKAMAI_EDGEDNS, "provider.akamai_edgedns"],
+      [ACME_DNS01_PROVIDERS.ANYNS, "provider.anyns"],
       [ACME_DNS01_PROVIDERS.ARVANCLOUD, "provider.arvancloud"],
       [ACME_DNS01_PROVIDERS.BEGET, "provider.beget"],
       [ACME_DNS01_PROVIDERS.BOOKMYNAME, "provider.bookmyname"],
@@ -674,6 +680,7 @@ export const DEPLOYMENT_PROVIDERS = Object.freeze(
     BAOTAPANELGO_CONSOLE: `${ACCESS_PROVIDERS.BAOTAPANELGO}-console`,
     BAOTAWAF: `${ACCESS_PROVIDERS.BAOTAWAF}`,
     BAOTAWAF_CONSOLE: `${ACCESS_PROVIDERS.BAOTAWAF}-console`,
+    BITIFUL: `${ACCESS_PROVIDERS.BITIFUL}`,
     BUNNY_CDN: `${ACCESS_PROVIDERS.BUNNY}-cdn`,
     BYTEPLUS_ALB: `${ACCESS_PROVIDERS.BYTEPLUS}-alb`,
     BYTEPLUS_APIG: `${ACCESS_PROVIDERS.BYTEPLUS}-apig`,
@@ -947,6 +954,7 @@ export const deploymentProvidersMap: Map<DeploymentProvider["type"] | string, De
       [DEPLOYMENT_PROVIDERS.UCLOUD_UEWAF, "provider.ucloud_uewaf", DEPLOYMENT_CATEGORIES.FIREWALL],
       [DEPLOYMENT_PROVIDERS.UCLOUD_UPATHX, "provider.ucloud_upathx", DEPLOYMENT_CATEGORIES.ACCELERATOR],
       [DEPLOYMENT_PROVIDERS.BAISHAN_CDN, "provider.baishan_cdn", DEPLOYMENT_CATEGORIES.CDN],
+      [DEPLOYMENT_PROVIDERS.BITIFUL, "provider.bitiful", DEPLOYMENT_CATEGORIES.CDN],
       [DEPLOYMENT_PROVIDERS.DOGECLOUD_CDN, "provider.dogecloud_cdn", DEPLOYMENT_CATEGORIES.CDN],
       [DEPLOYMENT_PROVIDERS.QINIU_KODO, "provider.qiniu_kodo", DEPLOYMENT_CATEGORIES.STORAGE],
       [DEPLOYMENT_PROVIDERS.QINIU_CDN, "provider.qiniu_cdn", DEPLOYMENT_CATEGORIES.CDN],
